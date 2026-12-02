@@ -131,20 +131,17 @@ SITE_URL=https://your-domain.com pnpm build
 
 Point the host at the site repository's `main` branch. Every push builds and deploys automatically; there is no manual `dist` upload.
 
-## Keep the site and the template separate
+## Keeping the template updated (optional)
 
-Use two repositories:
+If you just want one site, you do not need two repositories. Use “Use this template” on GitHub, delete the sample content, configure the site, and connect a static host.
 
-- `arki-template`: the template code, sample content, and this guide
-- `arki-site`: your real site, with your content and site config, and the repository your host watches
-
-Create the site by cloning the template instead of editing the template repository directly. That preserves Git history and makes later template updates much easier:
+If you want to keep receiving template updates, keep a template repository as the upstream and clone your site from it:
 
 ```bash
-git clone https://github.com/<your-name>/arki-template.git arki-site
-cd arki-site
+git clone https://github.com/<template-owner>/<template-repo>.git my-site
+cd my-site
 git remote rename origin template
-git remote add origin https://github.com/<your-name>/arki-site.git
+git remote add origin https://github.com/<your-name>/<site-repo>.git
 git push -u origin main
 ```
 
@@ -155,9 +152,9 @@ git fetch template --tags
 git merge v1.1.0
 ```
 
-If you created the site with GitHub's “Use this template”, the histories are unrelated. The first merge needs `--allow-unrelated-histories`; later merges are normal.
+If the site repository came from “Use this template”, the first merge needs `--allow-unrelated-histories`; later merges are normal.
 
-These paths always belong to the site and should keep the site's version during a merge:
+These paths should keep the site's version during a merge:
 
 - `src/content/`
 - `src/config/site.ts`
@@ -165,7 +162,7 @@ These paths always belong to the site and should keep the site's version during 
 - `public/favicon.svg`
 - `public/og-default.png`
 
-The template owns components, layouts, routes, scripts, and default styles. If an update touches a site-owned file, the site version wins. To make this even easier, add a scheduled GitHub Action in the site repository: fetch the latest template tag, create a `template-sync/vX.Y.Z` branch, run `pnpm check` and `pnpm build`, and open a pull request. You review and merge it; deployment still happens from the site repository's `main`.
+Template updates are merged into the site repository first, then the site repository triggers deployment. See `docs/template-updates.md` in the repository for the full flow and conflict handling.
 
 ## License
 

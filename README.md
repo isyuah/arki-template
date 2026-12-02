@@ -31,6 +31,8 @@ pnpm build
 pnpm preview
 ```
 
+如果从 GitHub 上的模板开始，点 “Use this template” 创建自己的仓库，或者克隆后替换内容。站点仓库连接到静态托管后，推送到 `main` 会自动构建，不需要手动上传 `dist`。
+
 `pnpm build` 会先执行 `astro build`，再运行 Pagefind 扫描 `dist/` 生成搜索索引。要检查类型：
 
 ```bash
@@ -190,36 +192,9 @@ EdgeOne Makers 等静态托管可以直接使用这套流程。托管平台只�
 5. 设置 `SITE_URL` 并部署
 6. 如不需要英文站，可删除 `src/pages/en/`、英文集合和语言切换，或保留空目录作为占位
 
-## 模板与站点分离
+## 从模板更新（可选）
 
-推荐把模板和自己的站点放在两个仓库：模板仓库只负责代码、示例内容和指南，站点仓库放真实内容，部署也只监听站点仓库。
-
-站点仓库从模板克隆，而不是直接修改模板仓库，这样能保留 Git 历史：
-
-```bash
-git clone https://github.com/<your-name>/arki-template.git arki-site
-cd arki-site
-git remote rename origin template
-git remote add origin https://github.com/<your-name>/arki-site.git
-git push -u origin main
-```
-
-模板发布新版本后，在站点仓库合并对应的 tag：
-
-```bash
-git fetch template --tags
-git merge v1.1.0
-```
-
-合并时以下路径保留站点版本，不接受模板覆盖：
-
-- `src/content/`
-- `src/config/site.ts`
-- `public/avatar.jpg`
-- `public/favicon.svg`
-- `public/og-default.png`
-
-如果是用 GitHub 的 “Use this template” 创建的站点，第一次合并需要加 `--allow-unrelated-histories`，之后正常合并。也可以在站点仓库加一条定时 GitHub Action，自动把模板新版本合并到 `template-sync/vX.Y.Z` 分支并开 PR，检查通过后再合并。
+只是用模板做一个站点不需要这一节。如果你想让自己的内容和模板代码分开管理，同时继续接收模板更新，见 [docs/template-updates.md](docs/template-updates.md)。
 
 ## 目录结构
 

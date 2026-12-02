@@ -131,33 +131,30 @@ SITE_URL=https://your-domain.com pnpm build
 
 让托管平台监听站点仓库的 `main` 分支即可，每次推送自动构建，不需要手动上传 `dist`。
 
-## 让站点和模板保持独立
+## 更新模板（可选）
 
-推荐把模板和站点分成两个仓库：
+如果只是用模板做一个自己的站点，不需要维护两个仓库。直接在 GitHub 上点 “Use this template” 创建仓库，删掉示例内容，改好配置，连接静态托管就可以了。
 
-- `arki-template`：只放模板代码、示例内容和这篇指南
-- `arki-site`：你的真实站点，文章和站点配置都在这里，部署也从这里触发
-
-第一次创建站点时，用克隆而不是直接改模板仓库，这样能保留 Git 历史，之后合并模板更新会简单很多：
+如果你希望以后继续接收模板更新，可以保留一个模板仓库作为上游，站点仓库从它克隆：
 
 ```bash
-git clone https://github.com/<your-name>/arki-template.git arki-site
-cd arki-site
+git clone https://github.com/<template-owner>/<template-repo>.git my-site
+cd my-site
 git remote rename origin template
-git remote add origin https://github.com/<your-name>/arki-site.git
+git remote add origin https://github.com/<your-name>/<site-repo>.git
 git push -u origin main
 ```
 
-之后模板发布新版本时，在站点仓库里合并对应的 tag：
+之后模板发布新版本时，在站点仓库合并对应的 tag：
 
 ```bash
 git fetch template --tags
 git merge v1.1.0
 ```
 
-如果你是用 GitHub 的 “Use this template” 创建站点，两个仓库的历史是独立的，第一次合并需要加 `--allow-unrelated-histories`；之后正常合并即可。
+如果站点仓库是用 “Use this template” 创建的，第一次合并需要加 `--allow-unrelated-histories`，之后正常合并即可。
 
-合并时，下面这些路径应该始终保留站点自己的版本：
+合并时，下面这些路径应该保留站点自己的版本：
 
 - `src/content/`
 - `src/config/site.ts`
@@ -165,7 +162,7 @@ git merge v1.1.0
 - `public/favicon.svg`
 - `public/og-default.png`
 
-模板只负责组件、布局、路由、脚本和默认样式。模板升级如果改到这些站点自有文件，合并时以站点为准。想更省事，可以在站点仓库加一条定时 GitHub Action：拉取模板最新 tag，创建 `template-sync/vX.Y.Z` 分支，跑 `pnpm check` 和 `pnpm build`，然后开一个 PR。你只需要审查并合并，部署仍然由站点仓库的 `main` 触发。
+模板更新先合并进站点仓库，再由站点仓库触发部署。更完整的步骤和冲突处理见仓库里的 `docs/template-updates.md`。
 
 ## 许可
 
