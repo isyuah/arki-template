@@ -93,7 +93,7 @@ const zh = {
   'search.placeholder': '搜索文章、项目…',
   'search.loading': '搜索中…',
   'search.empty': '没有找到结果。',
-  'search.unavailable': '搜索在构建后可用。运行 pnpm build 后再试。',
+  'search.unavailable': '搜索暂时不可用，请稍后再试。',
   'search.close': '关闭搜索',
   'search.hint': '按 Esc 关闭',
 
@@ -196,7 +196,7 @@ const en: Record<keyof typeof zh, string> = {
   'search.placeholder': 'Search posts and projects…',
   'search.loading': 'Searching…',
   'search.empty': 'No results found.',
-  'search.unavailable': 'Search is available in the production build. Run pnpm build and try again.',
+  'search.unavailable': 'Search is temporarily unavailable. Please try again later.',
   'search.close': 'Close search',
   'search.hint': 'Press Esc to close',
 

@@ -48,7 +48,7 @@ export default defineConfig({
 });
 ```
 
-The deployment target is EdgeOne Makers. Astro adapters are only needed for SSR or on-demand rendering; a fully static site does not use one. The build runs locally or in CI, and the `dist` output is uploaded. The host only serves files, so it does not constrain the Astro version.
+The deployment target is EdgeOne Makers. Astro adapters are only needed for SSR or on-demand rendering; a fully static site does not use one. The build can run in CI, with the host publishing `dist`. The host only serves files, so it does not constrain the Astro version.
 
 ## Design
 
@@ -58,8 +58,6 @@ Project cards support two states: a real screenshot when one exists, and a typog
 
 Motion is used to explain state changes: staggered entrances, scroll reveals, a project name that lifts and an accent rule that grows on hover, and a synchronized 350ms color transition when the theme changes. Everything animates with transform / opacity / color and respects `prefers-reduced-motion`.
 
-## Next
+## Closing
 
-The next step is more content: more posts, real project screenshots, and English translations when they are needed. Arki will keep being the first case study on the site, documenting structural trade-offs rather than a feature checklist.
-
-If this site becomes an open-source template, it should at least do one thing well: after someone forks it, changing one config file and a few pieces of content should be enough to make it their own.
+Arki is built around one goal: keep writing, projects, and bilingual content in a static structure that stays maintainable over time, rather than adding features for their own sake. The constraints, stack, and design decisions above are what shape it today.

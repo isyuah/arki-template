@@ -13,7 +13,7 @@
 - SEO：canonical、hreflang、Open Graph、JSON-LD、RSS、sitemap、robots
 - 主题：亮 / 暗模式，初始脚本避免闪烁，颜色过渡同步
 - 动效：入场错峰、滚动 reveal、卡片悬停、页面过渡，并尊重 `prefers-reduced-motion`
-- 部署：纯静态，无 adapter，`dist/` 可直接上传
+- 部署：纯静态，无 adapter，`dist/` 可交给任意静态托管自动发布
 
 ## 快速开始
 
@@ -31,7 +31,7 @@ pnpm build
 pnpm preview
 ```
 
-如果从 GitHub 上的模板开始，点 “Use this template” 创建自己的仓库，或者克隆后替换内容。站点仓库连接到静态托管后，推送到 `main` 会自动构建，不需要手动上传 `dist`。
+如果从 GitHub 上的模板开始，点 “Use this template” 创建自己的仓库，或者克隆后替换内容。站点仓库连接到静态托管后，可以在推送到 `main` 时自动构建，不需要手动上传 `dist`。
 
 `pnpm build` 会先执行 `astro build`，再运行 Pagefind 扫描 `dist/` 生成搜索索引。要检查类型：
 
@@ -165,7 +165,7 @@ translationKey: arki
 
 Pagefind 在构建后扫描 `dist/`，只索引带 `data-pagefind-body` 的页面（文章页和项目案例页），并按页面语言建立独立索引。
 
-开发服务器没有 Pagefind 产物，搜索框会提示“搜索在构建后可用”。要验证搜索，请运行：
+开发服务器没有 Pagefind 产物，搜索框会提示搜索暂时不可用。要验证搜索，请运行：
 
 ```bash
 pnpm build
@@ -178,8 +178,8 @@ pnpm preview
 
 1. 用 Node `>=22.23.4` 安装依赖
 2. 设置 `SITE_URL`
-3. 执行 `pnpm build`
-4. 将 `dist/` 上传到静态托管，构建产物已包含 Pagefind 索引
+3. 在本地或 CI 中执行 `pnpm build`
+4. 将 `dist/` 发布到静态托管；托管平台监听仓库时，构建和发布都可以自动完成，构建产物已包含 Pagefind 索引
 
 EdgeOne Makers 等静态托管可以直接使用这套流程。托管平台只分发文件，不会限制 Astro 版本。
 

@@ -28,7 +28,7 @@ pnpm build
 pnpm preview
 ```
 
-`pnpm build` generates the static pages first, then runs Pagefind over `dist/` to build the search index. The dev server has no index, so the search box says search is available after a build. That is expected.
+`pnpm build` generates the static pages first, then runs Pagefind over `dist/` to build the search index. The dev server has no index, so the search box says search is temporarily unavailable. That is expected.
 
 ## Make it yours
 
