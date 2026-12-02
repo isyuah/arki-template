@@ -106,21 +106,11 @@ const articleJsonLd = {
 
       <div class:list={['post-layout', { 'no-toc': tocHeadings.length === 0 }]}>
         <div class="post-content">
-          {series && <SeriesBox series={series} lang={lang} currentId={post.id} />}
-
-          {tocHeadings.length > 0 && (
-            <details class="toc-mobile" data-pagefind-ignore>
-              <summary>
-                <span>{t('post.toc')}</span>
-                <Icon name="chevron-down" class="toc-chevron" />
-              </summary>
-              <TableOfContents headings={tocHeadings} label={t('post.toc')} />
-            </details>
-          )}
-
           <div class="prose">
             <Content />
           </div>
+
+          {series && <SeriesBox series={series} lang={lang} currentId={post.id} />}
 
           <footer class="post-footer" data-pagefind-ignore>
             <a class="project-link" href={localizePath('/blog/', lang)}>
@@ -155,5 +145,44 @@ const articleJsonLd = {
         )}
       </div>
     </article>
+
+    {tocHeadings.length > 0 && (
+      <>
+        <button
+          class="toc-fab"
+          type="button"
+          data-toc-open
+          aria-haspopup="dialog"
+          aria-controls="toc-dialog"
+          aria-label={t('post.tocOpen')}
+        >
+          <Icon name="toc" />
+          <span>{t('post.tocShort')}</span>
+        </button>
+
+        <dialog
+          id="toc-dialog"
+          class="toc-dialog"
+          aria-labelledby="toc-dialog-title"
+        >
+          <div class="toc-dialog-panel">
+            <div class="toc-dialog-head">
+              <h2 id="toc-dialog-title" class="toc-dialog-title">
+                {t('post.toc')}
+              </h2>
+              <button
+                class="icon-btn toc-dialog-close"
+                type="button"
+                data-toc-close
+                aria-label={t('post.tocClose')}
+              >
+                <Icon name="close" />
+              </button>
+            </div>
+            <TableOfContents headings={tocHeadings} label={t('post.toc')} />
+          </div>
+        </dialog>
+      </>
+    )}
   </div>
 </BaseLayout>

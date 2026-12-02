@@ -202,9 +202,13 @@ function initToc(): void {
   );
   if (links.length === 0) return;
 
-  const headings = links
-    .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
-    .filter((heading): heading is HTMLElement => heading !== null);
+  const headings = [
+    ...new Set(
+      links
+        .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+        .filter((heading): heading is HTMLElement => heading !== null),
+    ),
+  ];
   if (headings.length === 0) return;
 
   const setActive = (id: string) => {
@@ -224,6 +228,39 @@ function initToc(): void {
   );
 
   headings.forEach((heading) => tocObserver?.observe(heading));
+}
+
+/* -------------------------------------------------------------------------
+ * Table of contents dialog (narrow screens)
+ * ---------------------------------------------------------------------- */
+
+function initTocDialog(): void {
+  const dialog = document.querySelector<HTMLDialogElement>('#toc-dialog');
+  if (!dialog) return;
+
+  if (dialog.dataset.bound !== 'true') {
+    dialog.dataset.bound = 'true';
+
+    dialog.querySelector<HTMLElement>('[data-toc-close]')?.addEventListener('click', () => {
+      dialog.close();
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => dialog.close());
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-toc-open]').forEach((button) => {
+    if (button.dataset.bound === 'true') return;
+    button.dataset.bound = 'true';
+    button.addEventListener('click', () => {
+      if (!dialog.open) dialog.showModal();
+    });
+  });
 }
 
 /* -------------------------------------------------------------------------
@@ -416,6 +453,7 @@ function initPage(): void {
   initReveal();
   initCodeCopy();
   initToc();
+  initTocDialog();
   initSearch();
 }
 
