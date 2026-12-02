@@ -57,6 +57,11 @@ const zh = {
   'post.draft': '草稿',
   'post.series': '系列',
 
+  'license.title': '版权声明',
+  'license.author': '本文作者',
+  'license.link': '本文链接',
+  'license.notice': '除非另有说明，本文采用 CC BY-NC-SA 4.0 许可协议。转载请注明出处。',
+
   'series.title': '系列',
   'series.description': '把相关的文章按顺序放在一起。',
   'series.empty': '还没有系列。',
@@ -92,8 +97,6 @@ const zh = {
   'search.hint': '按 Esc 关闭',
 
   'footer.rights': '保留所有权利',
-  'footer.licensePrefix': '除非另有说明，站内文章采用',
-  'footer.licenseSuffix': '许可',
   'footer.rss': 'RSS',
   'footer.github': 'GitHub',
   'footer.email': 'Email',
@@ -156,6 +159,11 @@ const en: Record<keyof typeof zh, string> = {
   'post.draft': 'Draft',
   'post.series': 'Series',
 
+  'license.title': 'License',
+  'license.author': 'Author',
+  'license.link': 'Link',
+  'license.notice': 'Unless otherwise noted, this article is licensed under CC BY-NC-SA 4.0. Please credit the author and link back when republishing.',
+
   'series.title': 'Series',
   'series.description': 'Related posts, collected in order.',
   'series.empty': 'No series yet.',
@@ -191,8 +199,6 @@ const en: Record<keyof typeof zh, string> = {
   'search.hint': 'Press Esc to close',
 
   'footer.rights': 'All rights reserved',
-  'footer.licensePrefix': 'Unless otherwise noted, writing on this site is licensed under',
-  'footer.licenseSuffix': '',
   'footer.rss': 'RSS',
   'footer.github': 'GitHub',
   'footer.email': 'Email',

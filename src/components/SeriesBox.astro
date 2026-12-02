@@ -29,7 +29,7 @@ const seriesHref = localizePath(`/series/${series.entry.id}/`, lang);
 <div class="series-box" data-pagefind-ignore>
   <div class="series-top">
     <span class="series-label">{t('series.in')}</span>
-    {currentIndex >= 0 && (
+    {currentIndex >= 0 && total > 1 && (
       <span class="series-position">
         {t('series.position', { current: currentIndex + 1, total })}
       </span>

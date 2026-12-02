@@ -32,7 +32,6 @@ interface Props {
   type?: 'website' | 'article';
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
-  showLicense?: boolean;
 }
 
 const {
@@ -45,7 +44,6 @@ const {
   type,
   noindex,
   jsonLd,
-  showLicense = true,
 } = Astro.props;
 
 const otherLang = getOtherLang(lang);
@@ -53,7 +51,7 @@ const switchPath = alternatePath ?? langSwitchPath ?? localizePath('/', otherLan
 ---
 
 <!doctype html>
-<html lang={lang === 'zh' ? 'zh-CN' : 'en'} data-theme="light">
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -63,17 +61,37 @@ const switchPath = alternatePath ?? langSwitchPath ?? localizePath('/', otherLan
     <script is:inline>
       (function () {
         document.documentElement.classList.add('js');
-        try {
-          var stored = localStorage.getItem('theme');
-          var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          document.documentElement.dataset.theme = theme;
-        } catch (error) {
-          document.documentElement.dataset.theme = 'light';
+
+        function resolveTheme() {
+          try {
+            var stored = localStorage.getItem('theme');
+            if (stored === 'light' || stored === 'dark') return stored;
+          } catch (error) {
+            // Storage can be unavailable in private modes; use the OS preference.
+          }
+          return window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+        }
+
+        function applyTheme(doc) {
+          var theme = resolveTheme();
+          doc.documentElement.classList.add('js');
+          doc.documentElement.dataset.theme = theme;
+          var meta = doc.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = theme === 'dark' ? '#12141a' : '#f7f8fa';
+        }
+
+        applyTheme(document);
+
+        if (!window.__arkiThemeBound) {
+          window.__arkiThemeBound = true;
+          document.addEventListener('astro:before-swap', function (event) {
+            if (event.newDocument) applyTheme(event.newDocument);
+          });
+          document.addEventListener('astro:after-swap', function () {
+            applyTheme(document);
+          });
         }
       })();
     </script>
@@ -100,7 +118,7 @@ const switchPath = alternatePath ?? langSwitchPath ?? localizePath('/', otherLan
       <slot />
     </main>
 
-    <Footer lang={lang} showLicense={showLicense} />
+    <Footer lang={lang} />
     <SearchDialog lang={lang} />
 
     <script src="../scripts/site.ts"></script>

@@ -949,30 +949,6 @@ a.tag:hover {
   font-size: 12px;
 }
 
-.footer-meta {
-  display: grid;
-  gap: 4px;
-}
-
-.footer-license {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 4px;
-  color: var(--muted);
-}
-
-.footer-license a {
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color var(--dur-micro) var(--ease-out);
-}
-
-.footer-license a:hover {
-  color: var(--accent);
-}
-
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -1570,6 +1546,91 @@ a.tag:hover {
 
 .series-more:hover .icon {
   transform: translateX(2px);
+}
+
+.license-box {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.prose + .license-box {
+  margin-top: 40px;
+}
+
+.license-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.license-title {
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.license-name {
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.license-name:hover {
+  color: var(--accent-strong);
+}
+
+.license-meta {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.license-row {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.license-row dt {
+  flex: none;
+}
+
+.license-row dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.license-row dd a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--dur-micro) var(--ease-out);
+}
+
+.license-row dd a:hover {
+  color: var(--accent);
+}
+
+.license-note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
 }
 
 .series-page-count {

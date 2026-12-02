@@ -96,7 +96,7 @@ translationKey: the-art-of-asking
 - `series` 的值是 `src/content/series/<lang>/` 下的文件名（不含扩展名）。设置 `series` 时必须同时设置 `seriesOrder`。
 - `seriesOrder` 决定系列内的阅读顺序，从小到大。
 - `draft: true` 的文章只在开发环境可见，生产构建会排除。
-- `license: false` 会隐藏该页页脚的 CC 许可声明，用于转载或版权不属于你的内容；请在正文中注明原作者和来源。
+- `license: false` 会隐藏文章末尾的许可卡片，用于转载或版权不属于你的内容；请在正文中注明原作者和来源。
 - 每篇文章必须有 `translationKey`；英文版的 `translationKey` 与中文版一致，才能建立译文链接与 hreflang。
 - 文章 URL 来自文件名：`src/content/blog/zh/hello.md` → `/blog/hello/`。
 
@@ -208,7 +208,7 @@ src/
 ## License
 
 - 代码：[MIT](LICENSE)
-- 站内文章：默认采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可，可在 `src/config/site.ts` 修改。除非文章单独标注，页脚会显示这则声明。
-- 转载或第三方内容：在文章的 frontmatter 中设置 `license: false`，该页页脚会隐藏 CC 声明；正文中请保留原作者和来源。
+- 站内文章：默认采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可，可在 `src/config/site.ts` 修改。文章末尾会显示作者、原文链接和许可说明。
+- 转载或第三方内容：在文章的 frontmatter 中设置 `license: false`，文章末尾的许可卡片会隐藏；正文中请保留原作者和来源。
 
 详见 [CONTENT-LICENSE.md](CONTENT-LICENSE.md)。

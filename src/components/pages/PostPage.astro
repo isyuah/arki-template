@@ -54,6 +54,7 @@ const published = formatDate(post.data.pubDate, lang);
 const updated = post.data.updatedDate ? formatDate(post.data.updatedDate, lang) : null;
 
 const siteURL = Astro.site ?? new URL(FALLBACK_SITE_URL);
+const canonical = new URL(Astro.url.pathname, siteURL).href;
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -66,7 +67,7 @@ const articleJsonLd = {
     '@type': 'Person',
     name: siteConfig.author,
   },
-  mainEntityOfPage: new URL(Astro.url.pathname, siteURL).href,
+  mainEntityOfPage: canonical,
   image: new URL('/og-default.png', siteURL).href,
   keywords: post.data.tags.join(', '),
 };
@@ -80,7 +81,6 @@ const articleJsonLd = {
   langSwitchPath={langSwitchPath}
   type="article"
   jsonLd={articleJsonLd}
-  showLicense={post.data.license}
 >
   <div class="container post-page">
     <article data-pagefind-body>
@@ -112,6 +112,39 @@ const articleJsonLd = {
           </div>
 
           {series && <SeriesBox series={series} lang={lang} currentId={post.id} />}
+
+          {post.data.license && (
+            <aside
+              class="license-box"
+              data-pagefind-ignore
+              aria-label={t('license.title')}
+            >
+              <div class="license-head">
+                <span class="license-title">{t('license.title')}</span>
+                <a
+                  class="license-name"
+                  href={siteConfig.license.url}
+                  target="_blank"
+                  rel="license noopener noreferrer"
+                >
+                  {siteConfig.license.name}
+                </a>
+              </div>
+
+              <dl class="license-meta">
+                <div class="license-row">
+                  <dt>{t('license.author')}</dt>
+                  <dd>{siteConfig.author}</dd>
+                </div>
+                <div class="license-row">
+                  <dt>{t('license.link')}</dt>
+                  <dd><a href={canonical}>{canonical}</a></dd>
+                </div>
+              </dl>
+
+              <p class="license-note">{t('license.notice')}</p>
+            </aside>
+          )}
 
           <footer class="post-footer" data-pagefind-ignore>
             <a class="project-link" href={localizePath('/blog/', lang)}>
