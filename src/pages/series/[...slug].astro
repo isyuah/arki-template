@@ -1,0 +1,16 @@
+---
+import SeriesPage from '../../components/pages/SeriesPage.astro';
+import { getSeriesList } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const series = await getSeriesList('zh');
+  return series.map((item) => ({
+    params: { slug: item.entry.id },
+    props: { series: item },
+  }));
+}
+
+const { series } = Astro.props;
+---
+
+<SeriesPage series={series} lang="zh" />

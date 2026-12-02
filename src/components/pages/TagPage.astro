@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostRow from '../PostRow.astro';
+import { useTranslations, type Lang } from '../../i18n/ui';
+import { countLabel, getOtherLang, localizePath } from '../../i18n/utils';
+import type { TagSummary } from '../../lib/content';
+
+interface Props {
+  tag: TagSummary;
+  lang: Lang;
+}
+
+const { tag, lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = getOtherLang(lang);
+const description = countLabel(tag.posts.length, lang, 'posts');
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${tag.name} · ${t('tags.title')}`}
+  description={t('tags.description')}
+  langSwitchPath={localizePath('/tags/', otherLang)}
+>
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-title">{tag.name}</h1>
+      <p class="page-desc">{description}</p>
+
+      <div class="page-actions">
+        <a class="pill-link" href={localizePath('/tags/', lang)}>
+          {t('tags.title')}
+        </a>
+      </div>
+    </header>
+
+    <ul class="post-list">
+      {tag.posts.map((post, index) => (
+        <PostRow post={post} lang={lang} index={index} level={2} />
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

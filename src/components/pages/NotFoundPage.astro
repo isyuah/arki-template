@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import { useTranslations, type Lang } from '../../i18n/ui';
+import { getOtherLang, localizePath } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = getOtherLang(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('error.title')}
+  description={t('error.description')}
+  langSwitchPath={localizePath('/', otherLang)}
+  noindex
+>
+  <div class="container">
+    <div class="error-page">
+      <span class="error-code">404</span>
+      <h1 class="error-title">{t('error.title')}</h1>
+      <p class="error-desc">{t('error.description')}</p>
+
+      <div class="error-actions">
+        <a class="pill-link" href={localizePath('/', lang)}>
+          <Icon name="arrow-left" />
+          <span>{t('error.home')}</span>
+        </a>
+        <a class="pill-link" href={localizePath('/blog/', lang)}>
+          <span>{t('error.blog')}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

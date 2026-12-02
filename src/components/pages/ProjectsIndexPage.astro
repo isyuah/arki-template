@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../ProjectCard.astro';
+import { useTranslations, type Lang } from '../../i18n/ui';
+import { getOtherLang, localizePath } from '../../i18n/utils';
+import { getProjects } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = getOtherLang(lang);
+const projects = await getProjects(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('projects.title')}
+  description={t('projects.description')}
+  alternatePath={localizePath('/projects/', otherLang)}
+>
+  <div class="container projects-page">
+    <header class="page-header">
+      <h1 class="page-title">{t('projects.title')}</h1>
+      <p class="page-desc">{t('projects.description')}</p>
+    </header>
+
+    {projects.length > 0 ? (
+      <div class="project-grid">
+        {projects.map((project, index) => (
+          <ProjectCard project={project} lang={lang} index={index + 1} level={2} />
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state">{t('projects.empty')}</div>
+    )}
+  </div>
+</BaseLayout>

@@ -1,0 +1,140 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import ProjectMedia from '../ProjectMedia.astro';
+import { FALLBACK_SITE_URL, siteConfig } from '../../config/site';
+import { useTranslations, type Lang } from '../../i18n/ui';
+import { getOtherLang, localizePath } from '../../i18n/utils';
+import {
+  getProjectIndex,
+  getProjectTranslation,
+  type ProjectEntry,
+} from '../../lib/content';
+
+interface Props {
+  project: ProjectEntry;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = getOtherLang(lang);
+const { Content } = await render(project);
+const translation = await getProjectTranslation(project, lang);
+const alternatePath = translation
+  ? localizePath(`/projects/${translation.id}/`, otherLang)
+  : undefined;
+const langSwitchPath = localizePath('/projects/', otherLang);
+const index = await getProjectIndex(lang, project.id);
+const repo = project.data.repo;
+const demo = project.data.demo;
+
+const siteURL = Astro.site ?? new URL(FALLBACK_SITE_URL);
+const projectJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: project.data.title,
+  description: project.data.description,
+  dateCreated: String(project.data.year),
+  inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
+  author: {
+    '@type': 'Person',
+    name: siteConfig.author,
+  },
+  url: new URL(Astro.url.pathname, siteURL).href,
+  ...(repo ? { codeRepository: repo } : {}),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={project.data.title}
+  description={project.data.description}
+  alternatePath={alternatePath}
+  langSwitchPath={langSwitchPath}
+  type="article"
+  jsonLd={projectJsonLd}
+>
+  <div class="container projects-page">
+    <article data-pagefind-body>
+      <header class="project-detail-header">
+        <div class="post-meta" data-pagefind-ignore>
+          <span>{project.data.year}</span>
+          {project.data.status && (
+            <>
+              <span class="dot" aria-hidden="true"></span>
+              <span>{project.data.status}</span>
+            </>
+          )}
+        </div>
+
+        <h1 class="post-page-title">{project.data.title}</h1>
+        <p class="post-page-desc">{project.data.description}</p>
+
+        {project.data.tech.length > 0 && (
+          <div class="tags" data-pagefind-ignore>
+            {project.data.tech.map((tech) => <span class="tag">{tech}</span>)}
+          </div>
+        )}
+
+        {(repo || demo) && (
+          <div class="project-links" data-pagefind-ignore>
+            {repo && (
+              <a
+                class="project-link"
+                href={repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t('a11y.newTab')}
+              >
+                <Icon name="github" />
+                <span>{t('projects.repo')}</span>
+              </a>
+            )}
+            {demo && (
+              <a
+                class="project-link"
+                href={demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t('a11y.newTab')}
+              >
+                <Icon name="external" />
+                <span>{t('projects.demo')}</span>
+              </a>
+            )}
+          </div>
+        )}
+
+        {project.data.cover && (
+          <div class="project-detail-media">
+            <ProjectMedia project={project} index={index} />
+          </div>
+        )}
+      </header>
+
+      <div class="project-detail-content prose">
+        <Content />
+      </div>
+
+      <footer class="post-footer" data-pagefind-ignore>
+        <a class="project-link" href={localizePath('/projects/', lang)}>
+          <Icon name="arrow-left" />
+          <span>{t('projects.back')}</span>
+        </a>
+
+        {translation && (
+          <a
+            class="translation-link"
+            href={localizePath(`/projects/${translation.id}/`, otherLang)}
+            hreflang={otherLang}
+          >
+            <Icon name="arrow-right" />
+            {t('post.translation')}
+          </a>
+        )}
+      </footer>
+    </article>
+  </div>
+</BaseLayout>

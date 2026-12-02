@@ -1,0 +1,26 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+  label: string;
+}
+
+const { headings, label } = Astro.props;
+---
+
+<nav aria-label={label}>
+  <ul class="toc-list">
+    {headings.map((heading) => (
+      <li>
+        <a class:list={['toc-link', `depth-${heading.depth}`]} href={`#${heading.slug}`}>
+          {heading.text}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

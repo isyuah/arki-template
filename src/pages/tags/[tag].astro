@@ -1,0 +1,16 @@
+---
+import TagPage from '../../components/pages/TagPage.astro';
+import { getTags } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const tags = await getTags('zh');
+  return tags.map((tag) => ({
+    params: { tag: tag.slug },
+    props: { tag },
+  }));
+}
+
+const { tag } = Astro.props;
+---
+
+<TagPage tag={tag} lang="zh" />

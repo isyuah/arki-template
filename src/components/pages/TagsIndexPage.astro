@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useTranslations, type Lang } from '../../i18n/ui';
+import { countLabel, getOtherLang, localizePath, tagPath } from '../../i18n/utils';
+import { getTags } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = getOtherLang(lang);
+const tags = await getTags(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('tags.title')}
+  description={t('tags.description')}
+  alternatePath={localizePath('/tags/', otherLang)}
+>
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-title">{t('tags.title')}</h1>
+      <p class="page-desc">{t('tags.description')}</p>
+    </header>
+
+    {tags.length > 0 ? (
+      <div class="tag-cloud">
+        {tags.map((tag) => (
+          <a class="tag-card" href={tagPath(tag.name, lang)}>
+            <span>{tag.name}</span>
+            <span class="tag-count">{countLabel(tag.posts.length, lang, 'posts')}</span>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state">{t('tags.empty')}</div>
+    )}
+  </div>
+</BaseLayout>

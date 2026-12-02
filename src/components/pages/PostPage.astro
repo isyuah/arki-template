@@ -1,0 +1,159 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import TagList from '../TagList.astro';
+import SeriesBox from '../SeriesBox.astro';
+import TableOfContents from '../TableOfContents.astro';
+import PostNav from '../PostNav.astro';
+import { FALLBACK_SITE_URL, siteConfig } from '../../config/site';
+import { useTranslations, type Lang } from '../../i18n/ui';
+import {
+  formatDate,
+  getOtherLang,
+  localizePath,
+  readingTimeLabel,
+} from '../../i18n/utils';
+import {
+  getAdjacentPosts,
+  getPostTranslation,
+  getSeriesForPost,
+  type PostEntry,
+} from '../../lib/content';
+import { readingTimeMinutes } from '../../lib/reading-time';
+
+interface Props {
+  post: PostEntry;
+  lang: Lang;
+}
+
+const { post, lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = getOtherLang(lang);
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const series = await getSeriesForPost(lang, post);
+const translation = await getPostTranslation(post, lang);
+const alternatePath = translation
+  ? localizePath(`/blog/${translation.id}/`, otherLang)
+  : undefined;
+const langSwitchPath = localizePath('/blog/', otherLang);
+const adjacent = await getAdjacentPosts(lang, post.id);
+
+let prevPost = adjacent.older;
+let nextPost = adjacent.newer;
+
+if (series) {
+  const index = series.posts.findIndex((entry) => entry.id === post.id);
+  prevPost = index > 0 ? series.posts[index - 1] : null;
+  nextPost = index >= 0 && index < series.posts.length - 1 ? series.posts[index + 1] : null;
+}
+
+const reading = readingTimeLabel(readingTimeMinutes(post.body ?? '', lang), lang);
+const published = formatDate(post.data.pubDate, lang);
+const updated = post.data.updatedDate ? formatDate(post.data.updatedDate, lang) : null;
+
+const siteURL = Astro.site ?? new URL(FALLBACK_SITE_URL);
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
+  author: {
+    '@type': 'Person',
+    name: siteConfig.author,
+  },
+  mainEntityOfPage: new URL(Astro.url.pathname, siteURL).href,
+  image: new URL('/og-default.png', siteURL).href,
+  keywords: post.data.tags.join(', '),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={post.data.title}
+  description={post.data.description}
+  alternatePath={alternatePath}
+  langSwitchPath={langSwitchPath}
+  type="article"
+  jsonLd={articleJsonLd}
+>
+  <div class="container post-page">
+    <article data-pagefind-body>
+      <header class="post-header">
+        <div class="post-meta" data-pagefind-ignore>
+          <time datetime={post.data.pubDate.toISOString()}>{published}</time>
+          <span class="dot" aria-hidden="true"></span>
+          <span>{reading}</span>
+          {updated && (
+            <>
+              <span class="dot" aria-hidden="true"></span>
+              <span>{t('post.updated')} {updated}</span>
+            </>
+          )}
+          {post.data.draft && <span class="draft-badge">{t('post.draft')}</span>}
+        </div>
+
+        <h1 class="post-page-title">{post.data.title}</h1>
+        <p class="post-page-desc">{post.data.description}</p>
+        <div data-pagefind-ignore>
+          <TagList tags={post.data.tags} lang={lang} />
+        </div>
+      </header>
+
+      <div class:list={['post-layout', { 'no-toc': tocHeadings.length === 0 }]}>
+        <div class="post-content">
+          {series && <SeriesBox series={series} lang={lang} currentId={post.id} />}
+
+          {tocHeadings.length > 0 && (
+            <details class="toc-mobile" data-pagefind-ignore>
+              <summary>
+                <span>{t('post.toc')}</span>
+                <Icon name="chevron-down" class="toc-chevron" />
+              </summary>
+              <TableOfContents headings={tocHeadings} label={t('post.toc')} />
+            </details>
+          )}
+
+          <div class="prose">
+            <Content />
+          </div>
+
+          <footer class="post-footer" data-pagefind-ignore>
+            <a class="project-link" href={localizePath('/blog/', lang)}>
+              <Icon name="arrow-left" />
+              <span>{t('post.back')}</span>
+            </a>
+
+            {translation && (
+              <a
+                class="translation-link"
+                href={localizePath(`/blog/${translation.id}/`, otherLang)}
+                hreflang={otherLang}
+              >
+                <Icon name="arrow-right" />
+                {t('post.translation')}
+              </a>
+            )}
+          </footer>
+
+          {(prevPost || nextPost) && (
+            <div data-pagefind-ignore>
+              <PostNav prev={prevPost} next={nextPost} lang={lang} />
+            </div>
+          )}
+        </div>
+
+        {tocHeadings.length > 0 && (
+          <aside class="toc-desktop" data-pagefind-ignore>
+            <p class="toc-title">{t('post.toc')}</p>
+            <TableOfContents headings={tocHeadings} label={t('post.toc')} />
+          </aside>
+        )}
+      </div>
+    </article>
+  </div>
+</BaseLayout>

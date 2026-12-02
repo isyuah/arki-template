@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const resultsOne = lang === 'zh' ? '1 个结果' : '1 result';
+const resultsMany = lang === 'zh' ? '{count} 个结果' : '{count} results';
+---
+
+<dialog
+  id="search-dialog"
+  class="search-dialog"
+  aria-labelledby="search-title"
+  data-loading={t('search.loading')}
+  data-empty={t('search.empty')}
+  data-unavailable={t('search.unavailable')}
+  data-results-one={resultsOne}
+  data-results-many={resultsMany}
+>
+  <h2 id="search-title" class="sr-only">{t('search.title')}</h2>
+
+  <div class="search-panel">
+    <div class="search-head">
+      <Icon name="search" />
+      <input
+        class="search-input"
+        type="search"
+        placeholder={t('search.placeholder')}
+        aria-label={t('search.placeholder')}
+        autocomplete="off"
+        spellcheck="false"
+        enterkeyhint="search"
+      />
+      <button
+        class="icon-btn"
+        type="button"
+        data-search-close
+        aria-label={t('search.close')}
+      >
+        <Icon name="close" />
+      </button>
+    </div>
+
+    <div class="search-status" role="status" aria-live="polite"></div>
+    <ul class="search-results" aria-label={t('search.title')}></ul>
+
+    <div class="search-foot">
+      <span>{t('search.hint')}</span>
+    </div>
+  </div>
+</dialog>

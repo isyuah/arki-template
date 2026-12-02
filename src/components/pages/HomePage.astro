@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import PostRow from '../PostRow.astro';
+import ProjectCard from '../ProjectCard.astro';
+import SectionHead from '../SectionHead.astro';
+import { siteConfig } from '../../config/site';
+import { useTranslations, type Lang } from '../../i18n/ui';
+import { getOtherLang, localizePath } from '../../i18n/utils';
+import { getFeaturedProjects, getPosts } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = getOtherLang(lang);
+const posts = (await getPosts(lang)).slice(0, 5);
+const projects = await getFeaturedProjects(lang, 3);
+const rssPath = lang === 'zh' ? '/rss.xml' : '/en/rss.xml';
+---
+
+<BaseLayout
+  lang={lang}
+  title={siteConfig.name}
+  description={siteConfig.description[lang]}
+  alternatePath={localizePath('/', otherLang)}
+>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="hero-greeting">{t('hero.greeting')} {siteConfig.author}</p>
+        <h1 class="hero-title">
+          {siteConfig.heroTitle[lang].map((line) => <span class="hero-line">{line}</span>)}
+        </h1>
+        <p class="hero-lede">{siteConfig.heroIntro[lang]}</p>
+        <div class="socials">
+          <a
+            class="social-link"
+            href={siteConfig.social.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="github" />
+            <span>{t('hero.github')}</span>
+          </a>
+          <a class="social-link" href={siteConfig.social.email}>
+            <Icon name="mail" />
+            <span>{t('hero.email')}</span>
+          </a>
+          <a class="social-link" href={rssPath}>
+            <Icon name="rss" />
+            <span>{t('hero.rss')}</span>
+          </a>
+        </div>
+      </div>
+
+      <img
+        class="avatar"
+        src={siteConfig.avatar}
+        alt={siteConfig.author}
+        width="112"
+        height="112"
+      />
+    </section>
+
+    <section class="section">
+      <div data-reveal>
+        <SectionHead
+          title={t('home.latestPosts')}
+          href={localizePath('/blog/', lang)}
+          linkLabel={t('home.allPosts')}
+        />
+      </div>
+
+      {posts.length > 0 ? (
+        <ul class="post-list">
+          {posts.map((post, index) => (
+            <PostRow post={post} lang={lang} index={index} level={3} />
+          ))}
+        </ul>
+      ) : (
+        <div class="empty-state">{t('blog.empty')}</div>
+      )}
+    </section>
+
+    {projects.length > 0 && (
+      <section class="section">
+        <div data-reveal>
+          <SectionHead
+            title={t('home.featuredProjects')}
+            href={localizePath('/projects/', lang)}
+            linkLabel={t('home.allProjects')}
+          />
+        </div>
+
+        <div class="project-grid">
+          {projects.map((project, index) => (
+            <ProjectCard project={project} lang={lang} index={index + 1} />
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>

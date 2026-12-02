@@ -1,0 +1,83 @@
+---
+import { FALLBACK_SITE_URL, siteConfig } from '../config/site';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  alternatePath?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  lang,
+  alternatePath,
+  image = '/og-default.png',
+  type = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const siteURL = Astro.site ?? new URL(FALLBACK_SITE_URL);
+const canonical = new URL(Astro.url.pathname, siteURL).href;
+const alternate = alternatePath ? new URL(alternatePath, siteURL).href : undefined;
+const fullTitle = title === siteConfig.name ? title : `${title} · ${siteConfig.name}`;
+const ogImage = new URL(image, siteURL).href;
+const htmlLang = lang === 'zh' ? 'zh-CN' : 'en';
+const otherHreflang = lang === 'zh' ? 'en' : 'zh-CN';
+const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_US';
+const alternateLocale = lang === 'zh' ? 'en_US' : 'zh_CN';
+const rssPath = lang === 'zh' ? '/rss.xml' : '/en/rss.xml';
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteConfig.name,
+  url: siteURL.href,
+  description: description,
+  author: {
+    '@type': 'Person',
+    name: siteConfig.author,
+  },
+};
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<link rel="alternate" hreflang={htmlLang} href={canonical} />
+{alternate && <link rel="alternate" hreflang={otherHreflang} href={alternate} />}
+<link
+  rel="alternate"
+  hreflang="x-default"
+  href={lang === 'zh' ? canonical : (alternate ?? canonical)}
+/>
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={ogLocale} />
+{alternate && <meta property="og:locale:alternate" content={alternateLocale} />}
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:alt" content={`${siteConfig.name} — ${title}`} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<meta name="theme-color" content="#f7f8fa" />
+<link rel="alternate" type="application/rss+xml" title={`${siteConfig.name} · RSS`} href={rssPath} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? defaultJsonLd)} />

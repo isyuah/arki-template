@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useTranslations, type Lang } from '../../i18n/ui';
+import { countLabel, getOtherLang, localizePath } from '../../i18n/utils';
+import { getSeriesList } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = getOtherLang(lang);
+const series = await getSeriesList(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('series.title')}
+  description={t('series.description')}
+  alternatePath={localizePath('/series/', otherLang)}
+>
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-title">{t('series.title')}</h1>
+      <p class="page-desc">{t('series.description')}</p>
+    </header>
+
+    {series.length > 0 ? (
+      <div class="series-grid">
+        {series.map((item, index) => (
+          <article
+            class="series-card"
+            data-reveal
+            style={`--reveal-delay: ${Math.min(index * 50, 150)}ms`}
+          >
+            <div class="series-card-meta">
+              {countLabel(item.posts.length, lang, 'posts')}
+            </div>
+            <h2 class="series-card-title">
+              <a href={localizePath(`/series/${item.entry.id}/`, lang)}>
+                {item.entry.data.title}
+              </a>
+            </h2>
+            <p class="series-card-desc">{item.entry.data.description}</p>
+
+            <ol class="series-card-posts">
+              {item.posts.map((post, postIndex) => (
+                <li>
+                  <a href={localizePath(`/blog/${post.id}/`, lang)}>
+                    <span class="index" aria-hidden="true">
+                      {String(postIndex + 1).padStart(2, '0')}
+                    </span>
+                    <span>{post.data.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state">{t('series.empty')}</div>
+    )}
+  </div>
+</BaseLayout>

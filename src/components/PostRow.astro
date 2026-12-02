@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { formatDate, localizePath, tagPath } from '../i18n/utils';
+import type { PostEntry } from '../lib/content';
+
+interface Props {
+  post: PostEntry;
+  lang: Lang;
+  index?: number;
+  level?: 2 | 3;
+}
+
+const { post, lang, index = 0, level = 3 } = Astro.props;
+const t = useTranslations(lang);
+const href = localizePath(`/blog/${post.id}/`, lang);
+const date = formatDate(post.data.pubDate, lang);
+const HeadingTag = (level === 2 ? 'h2' : 'h3') as 'h2' | 'h3';
+---
+
+<li class="post-row" data-reveal style={`--reveal-delay: ${Math.min(index * 40, 160)}ms`}>
+  <time class="post-date" datetime={post.data.pubDate.toISOString()}>{date}</time>
+
+  <div class="post-body">
+    <HeadingTag class="post-title">
+      <a href={href}>{post.data.title}</a>
+      {post.data.draft && <span class="draft-badge">{t('post.draft')}</span>}
+    </HeadingTag>
+    <p class="post-desc">{post.data.description}</p>
+    {post.data.tags.length > 0 && (
+      <div class="tags">
+        {post.data.tags.map((tag) => (
+          <a class="tag" href={tagPath(tag, lang)}>{tag}</a>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <a class="post-arrow" href={href} tabindex="-1" aria-hidden="true">
+    <Icon name="arrow-up-right" />
+  </a>
+</li>

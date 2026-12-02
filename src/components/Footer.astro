@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import { siteConfig } from '../config/site';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+const rssPath = lang === 'zh' ? '/rss.xml' : '/en/rss.xml';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© {year} {siteConfig.author}</span>
+
+    <nav class="footer-links" aria-label={t('nav.footer')}>
+      <a class="footer-link" href={rssPath}>
+        <Icon name="rss" />
+        <span>{t('footer.rss')}</span>
+      </a>
+      <a
+        class="footer-link"
+        href={siteConfig.social.github}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="github" />
+        <span>{t('footer.github')}</span>
+      </a>
+      <a class="footer-link" href={siteConfig.social.email}>
+        <Icon name="mail" />
+        <span>{t('footer.email')}</span>
+      </a>
+    </nav>
+  </div>
+</footer>

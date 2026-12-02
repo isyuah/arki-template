@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import PostRow from '../PostRow.astro';
+import { useTranslations, type Lang } from '../../i18n/ui';
+import { getOtherLang, localizePath } from '../../i18n/utils';
+import { getPosts, getSeriesList, getTags } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = getOtherLang(lang);
+const posts = await getPosts(lang);
+const tags = await getTags(lang);
+const series = await getSeriesList(lang);
+const rssPath = lang === 'zh' ? '/rss.xml' : '/en/rss.xml';
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('blog.title')}
+  description={t('blog.description')}
+  alternatePath={localizePath('/blog/', otherLang)}
+>
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-title">{t('blog.title')}</h1>
+      <p class="page-desc">{t('blog.description')}</p>
+
+      <div class="page-actions">
+        <a class="pill-link" href={rssPath}>
+          <Icon name="rss" />
+          <span>{t('blog.rss')}</span>
+        </a>
+        {tags.length > 0 && (
+          <a class="pill-link" href={localizePath('/tags/', lang)}>
+            <span>{t('blog.allTags')}</span>
+          </a>
+        )}
+        {series.length > 0 && (
+          <a class="pill-link" href={localizePath('/series/', lang)}>
+            <span>{t('blog.allSeries')}</span>
+          </a>
+        )}
+      </div>
+    </header>
+
+    {posts.length > 0 ? (
+      <ul class="post-list">
+        {posts.map((post, index) => (
+          <PostRow post={post} lang={lang} index={index} level={2} />
+        ))}
+      </ul>
+    ) : (
+      <div class="empty-state">{t('blog.empty')}</div>
+    )}
+  </div>
+</BaseLayout>

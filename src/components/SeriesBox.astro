@@ -1,0 +1,37 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+import { localizePath } from '../i18n/utils';
+import type { SeriesWithPosts } from '../lib/content';
+
+interface Props {
+  series: SeriesWithPosts;
+  lang: Lang;
+  currentId?: string;
+}
+
+const { series, lang, currentId } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="series-box" data-pagefind-ignore>
+  <span class="series-label">{t('series.in')}</span>
+  <p class="series-title">
+    <a href={localizePath(`/series/${series.entry.id}/`, lang)}>
+      {series.entry.data.title}
+    </a>
+  </p>
+  <p class="series-desc">{series.entry.data.description}</p>
+
+  <ol class="series-list">
+    {series.posts.map((post) => (
+      <li class="series-item">
+        <a
+          href={localizePath(`/blog/${post.id}/`, lang)}
+          aria-current={post.id === currentId ? 'page' : undefined}
+        >
+          {post.data.title}
+        </a>
+      </li>
+    ))}
+  </ol>
+</div>

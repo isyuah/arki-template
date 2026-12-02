@@ -1,0 +1,90 @@
+---
+import Icon from './Icon.astro';
+import { siteConfig } from '../config/site';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { getOtherLang, isActivePath, localizePath } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  langSwitchPath: string;
+}
+
+const { lang, langSwitchPath } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = getOtherLang(lang);
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { key: 'nav.home', href: localizePath('/', lang) },
+  { key: 'nav.blog', href: localizePath('/blog/', lang) },
+  { key: 'nav.projects', href: localizePath('/projects/', lang) },
+  { key: 'nav.about', href: localizePath('/about/', lang) },
+] as const;
+---
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href={localizePath('/', lang)}>{siteConfig.name}</a>
+
+    <nav class="nav-menu" aria-label={t('nav.main')}>
+      {navItems.map((item) => (
+        <a
+          class="nav-link"
+          href={item.href}
+          aria-current={isActivePath(pathname, item.href) ? 'page' : undefined}
+        >
+          {t(item.key)}
+        </a>
+      ))}
+    </nav>
+
+    <div class="nav-actions">
+      <button
+        class="icon-btn"
+        type="button"
+        data-search-open
+        aria-label={t('nav.search')}
+        aria-haspopup="dialog"
+      >
+        <Icon name="search" />
+      </button>
+
+      <a
+        class="lang-switch"
+        href={langSwitchPath}
+        hreflang={otherLang}
+        aria-label={t('nav.langLabel')}
+      >
+        {t('nav.langSwitch')}
+      </a>
+
+      <button
+        class="icon-btn theme-toggle"
+        type="button"
+        data-theme-toggle
+        data-label-to-dark={t('nav.themeToDark')}
+        data-label-to-light={t('nav.themeToLight')}
+        aria-label={t('nav.themeToDark')}
+      >
+        <Icon name="moon" class="icon icon-moon" />
+        <Icon name="sun" class="icon icon-sun" />
+      </button>
+
+      <details class="mobile-nav">
+        <summary class="icon-btn" aria-label={t('nav.menu')}>
+          <Icon name="menu" />
+        </summary>
+        <div class="mobile-panel">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={isActivePath(pathname, item.href) ? 'page' : undefined}
+            >
+              {t(item.key)}
+            </a>
+          ))}
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

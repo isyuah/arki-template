@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { localizePath } from '../i18n/utils';
+import type { PostEntry } from '../lib/content';
+
+interface Props {
+  prev: PostEntry | null;
+  next: PostEntry | null;
+  lang: Lang;
+}
+
+const { prev, next, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{(prev || next) && (
+  <nav class="post-nav" aria-label={t('post.nav')}>
+    {prev ? (
+      <a class="post-nav-link prev" href={localizePath(`/blog/${prev.id}/`, lang)}>
+        <span class="post-nav-label">
+          <Icon name="arrow-left" />
+          {t('post.prev')}
+        </span>
+        <span class="post-nav-title">{prev.data.title}</span>
+      </a>
+    ) : (
+      <span></span>
+    )}
+
+    {next ? (
+      <a class="post-nav-link next" href={localizePath(`/blog/${next.id}/`, lang)}>
+        <span class="post-nav-label">
+          {t('post.next')}
+          <Icon name="arrow-right" />
+        </span>
+        <span class="post-nav-title">{next.data.title}</span>
+      </a>
+    ) : (
+      <span></span>
+    )}
+  </nav>
+)}

@@ -1,0 +1,103 @@
+---
+import Icon from './Icon.astro';
+import ProjectMedia from './ProjectMedia.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { localizePath } from '../i18n/utils';
+import type { ProjectEntry } from '../lib/content';
+
+interface Props {
+  project: ProjectEntry;
+  lang: Lang;
+  index: number;
+  level?: 2 | 3;
+}
+
+const { project, lang, index, level = 3 } = Astro.props;
+const t = useTranslations(lang);
+const repo = project.data.repo;
+const demo = project.data.demo;
+const isCaseStudy = project.data.kind === 'case-study';
+const detailHref = localizePath(`/projects/${project.id}/`, lang);
+const primaryHref = isCaseStudy ? detailHref : (repo ?? demo);
+const isExternal = !isCaseStudy && Boolean(primaryHref);
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+
+<article class="project-card" data-reveal style={`--reveal-delay: ${Math.min(index * 50, 150)}ms`}>
+  {primaryHref ? (
+    <a
+      class="project-media-link"
+      href={primaryHref}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer' : undefined}
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <ProjectMedia project={project} index={index} />
+    </a>
+  ) : (
+    <ProjectMedia project={project} index={index} />
+  )}
+
+  <div class="project-body">
+    <div class="project-top">
+      <Heading class="project-title">
+        {primaryHref ? (
+          <a
+            href={primaryHref}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener noreferrer' : undefined}
+          >
+            {project.data.title}
+          </a>
+        ) : (
+          project.data.title
+        )}
+      </Heading>
+      <span class="project-year">{project.data.year}</span>
+    </div>
+
+    <p class="project-desc">{project.data.description}</p>
+
+    {project.data.tech.length > 0 && (
+      <div class="tags">
+        {project.data.tech.map((tech) => <span class="tag">{tech}</span>)}
+      </div>
+    )}
+
+    {(repo || demo || isCaseStudy) && (
+      <div class="project-links">
+        {repo && (
+          <a
+            class="project-link"
+            href={repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t('a11y.newTab')}
+          >
+            <Icon name="github" />
+            <span>{t('projects.repo')}</span>
+          </a>
+        )}
+        {demo && (
+          <a
+            class="project-link"
+            href={demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t('a11y.newTab')}
+          >
+            <Icon name="external" />
+            <span>{t('projects.demo')}</span>
+          </a>
+        )}
+        {isCaseStudy && (
+          <a class="project-link" href={detailHref}>
+            <Icon name="arrow-up-right" />
+            <span>{t('projects.details')}</span>
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</article>

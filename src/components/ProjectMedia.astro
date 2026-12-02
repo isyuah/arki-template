@@ -1,0 +1,31 @@
+---
+import type { ProjectEntry } from '../lib/content';
+
+interface Props {
+  project: ProjectEntry;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const cover = project.data.cover;
+const coverAlt = project.data.coverAlt ?? '';
+const indexLabel = String(index).padStart(2, '0');
+---
+
+<div class="project-media">
+  {cover ? (
+    <img
+      class="project-image"
+      src={cover}
+      alt={coverAlt}
+      loading="lazy"
+      decoding="async"
+    />
+  ) : (
+    <div class="project-fallback">
+      <span class="fallback-index">{indexLabel}</span>
+      <span class="fallback-mark">{project.data.title}</span>
+      <span class="fallback-rule"></span>
+    </div>
+  )}
+</div>

@@ -1,0 +1,87 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import { siteConfig } from '../../config/site';
+import { useTranslations, type Lang } from '../../i18n/ui';
+import { getOtherLang, localizePath } from '../../i18n/utils';
+import { getAbout } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = getOtherLang(lang);
+const about = await getAbout(lang);
+const { Content } = await render(about);
+const rssPath = lang === 'zh' ? '/rss.xml' : '/en/rss.xml';
+
+const aboutJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: about.data.title,
+  description: about.data.description,
+  inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
+  mainEntity: {
+    '@type': 'Person',
+    name: siteConfig.author,
+    url: siteConfig.social.github,
+  },
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={about.data.title}
+  description={about.data.description}
+  alternatePath={localizePath('/about/', otherLang)}
+  jsonLd={aboutJsonLd}
+>
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-title">{about.data.title}</h1>
+      <p class="page-desc">{about.data.description}</p>
+    </header>
+
+    <div class="about-layout">
+      <img
+        class="about-avatar"
+        src={siteConfig.avatar}
+        alt={siteConfig.author}
+        width="168"
+        height="168"
+      />
+
+      <div class="about-body">
+        <div class="prose">
+          <Content />
+        </div>
+
+        <div class="about-socials">
+          <p class="about-socials-title">{t('about.socials')}</p>
+          <div class="socials">
+            <a
+              class="social-link"
+              href={siteConfig.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="github" />
+              <span>{t('footer.github')}</span>
+            </a>
+            <a class="social-link" href={siteConfig.social.email}>
+              <Icon name="mail" />
+              <span>{t('footer.email')}</span>
+            </a>
+            <a class="social-link" href={rssPath}>
+              <Icon name="rss" />
+              <span>{t('footer.rss')}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
