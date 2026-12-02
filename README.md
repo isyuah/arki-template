@@ -1,6 +1,6 @@
 # Arki
 
-一个双语个人站点模板：首页、博客、项目、系列、标签和 About，全部静态生成。中文在 `/`，英文在 `/en/`；没有英文译文的条目不会出现在英文站，也不做机器翻译或中文回退。
+一个双语个人站点模板：首页、博客、项目、系列、标签和 About，全部静态生成。中文在 `/`，英文在 `/en/`；没有英文译文的条目不会出现在英文站，也不做机器翻译或中文回退。仓库自带一篇双语的模板使用指南，开始写自己的内容后可以直接删除。
 
 技术栈：Astro 7 · TypeScript · 手写 CSS · Content Collections · Pagefind · 自托管字体。
 
@@ -96,7 +96,7 @@ translationKey: the-art-of-asking
 - `series` 的值是 `src/content/series/<lang>/` 下的文件名（不含扩展名）。设置 `series` 时必须同时设置 `seriesOrder`。
 - `seriesOrder` 决定系列内的阅读顺序，从小到大。
 - `draft: true` 的文章只在开发环境可见，生产构建会排除。
-- `license: false` 会隐藏文章末尾的许可卡片，用于转载或版权不属于你的内容；请在正文中注明原作者和来源。
+- `license: false` 会隐藏文章末尾的版权声明块，用于转载或版权不属于你的内容；请在正文中注明原作者和来源。
 - 每篇文章必须有 `translationKey`；英文版的 `translationKey` 与中文版一致，才能建立译文链接与 hreflang。
 - 文章 URL 来自文件名：`src/content/blog/zh/hello.md` → `/blog/hello/`。
 
@@ -186,9 +186,40 @@ EdgeOne Makers 等静态托管可以直接使用这套流程。托管平台只�
 1. 修改 `src/config/site.ts` 的站名、作者、简介、头像和社交链接
 2. 替换 `public/avatar.jpg`、`public/favicon.svg`、`public/og-default.png`
 3. 按需调整 `src/i18n/ui.ts` 的界面文案
-4. 清空 `src/content/` 下的示例内容，写入自己的文章、系列和项目
+4. 清空 `src/content/` 下的示例内容（包括 `using-arki-template` 这篇指南），写入自己的文章、系列和项目
 5. 设置 `SITE_URL` 并部署
 6. 如不需要英文站，可删除 `src/pages/en/`、英文集合和语言切换，或保留空目录作为占位
+
+## 模板与站点分离
+
+推荐把模板和自己的站点放在两个仓库：模板仓库只负责代码、示例内容和指南，站点仓库放真实内容，部署也只监听站点仓库。
+
+站点仓库从模板克隆，而不是直接修改模板仓库，这样能保留 Git 历史：
+
+```bash
+git clone https://github.com/<your-name>/arki-template.git arki-site
+cd arki-site
+git remote rename origin template
+git remote add origin https://github.com/<your-name>/arki-site.git
+git push -u origin main
+```
+
+模板发布新版本后，在站点仓库合并对应的 tag：
+
+```bash
+git fetch template --tags
+git merge v1.1.0
+```
+
+合并时以下路径保留站点版本，不接受模板覆盖：
+
+- `src/content/`
+- `src/config/site.ts`
+- `public/avatar.jpg`
+- `public/favicon.svg`
+- `public/og-default.png`
+
+如果是用 GitHub 的 “Use this template” 创建的站点，第一次合并需要加 `--allow-unrelated-histories`，之后正常合并。也可以在站点仓库加一条定时 GitHub Action，自动把模板新版本合并到 `template-sync/vX.Y.Z` 分支并开 PR，检查通过后再合并。
 
 ## 目录结构
 
@@ -209,6 +240,6 @@ src/
 
 - 代码：[MIT](LICENSE)
 - 站内文章：默认采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可，可在 `src/config/site.ts` 修改。文章末尾会显示作者、原文链接和许可说明。
-- 转载或第三方内容：在文章的 frontmatter 中设置 `license: false`，文章末尾的许可卡片会隐藏；正文中请保留原作者和来源。
+- 转载或第三方内容：在文章的 frontmatter 中设置 `license: false`，文章末尾的版权声明块会隐藏；正文中请保留原作者和来源。
 
 详见 [CONTENT-LICENSE.md](CONTENT-LICENSE.md)。

@@ -7,9 +7,10 @@ import { getOtherLang, isActivePath, localizePath } from '../i18n/utils';
 interface Props {
   lang: Lang;
   langSwitchPath: string;
+  search?: boolean;
 }
 
-const { lang, langSwitchPath } = Astro.props;
+const { lang, langSwitchPath, search = true } = Astro.props;
 const t = useTranslations(lang);
 const otherLang = getOtherLang(lang);
 const pathname = Astro.url.pathname;
@@ -39,15 +40,17 @@ const navItems = [
     </nav>
 
     <div class="nav-actions">
-      <button
-        class="icon-btn"
-        type="button"
-        data-search-open
-        aria-label={t('nav.search')}
-        aria-haspopup="dialog"
-      >
-        <Icon name="search" />
-      </button>
+      {search && (
+        <button
+          class="icon-btn"
+          type="button"
+          data-search-open
+          aria-label={t('nav.search')}
+          aria-haspopup="dialog"
+        >
+          <Icon name="search" />
+        </button>
+      )}
 
       <a
         class="lang-switch"

@@ -2011,12 +2011,26 @@ a.tag:hover {
    404
    ========================================================================== */
 
+.page-lang {
+  display: contents;
+}
+
+html[data-page-lang="zh"] .page-lang[data-page-lang="en"],
+html[data-page-lang="en"] .page-lang[data-page-lang="zh"] {
+  display: none;
+}
+
 .error-page {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   max-width: 640px;
   padding: 96px 0;
+}
+
+html[data-page-lang="en"] .error-page[data-error-lang="zh"],
+html[data-page-lang="zh"] .error-page[data-error-lang="en"] {
+  display: none;
 }
 
 .error-code {

@@ -61,7 +61,7 @@ const zh = {
   'license.author': '作者',
   'license.published': '发表于',
   'license.license': '许可',
-  'license.notice': '本文采用 CC BY-NC-SA 4.0 许可协议，转载请注明作者与出处。',
+  'license.notice': '本文采用 {license} 许可协议，转载请注明作者与出处。',
 
   'series.title': '系列',
   'series.description': '把相关的文章按顺序放在一起。',
@@ -164,7 +164,7 @@ const en: Record<keyof typeof zh, string> = {
   'license.author': 'Author',
   'license.published': 'Published',
   'license.license': 'License',
-  'license.notice': 'This article is licensed under CC BY-NC-SA 4.0. Please credit the author and link back when republishing.',
+  'license.notice': 'This article is licensed under {license}. Please credit the author and link back when republishing.',
 
   'series.title': 'Series',
   'series.description': 'Related posts, collected in order.',

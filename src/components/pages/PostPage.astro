@@ -152,7 +152,9 @@ const articleJsonLd = {
                   </div>
                 </dl>
 
-                <p class="license-note">{t('license.notice')}</p>
+                <p class="license-note">
+                  {t('license.notice', { license: siteConfig.license.name })}
+                </p>
               </div>
 
               <span class="license-mark" aria-hidden="true">CC</span>

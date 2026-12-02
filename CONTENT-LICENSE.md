@@ -12,7 +12,7 @@ This content license does not cover code samples, the site's source code, or
 third-party material whose rights remain with its original author.
 
 For a reprint or third-party article, set `license: false` in that post's
-frontmatter. The license card at the end of the article will then be omitted;
+frontmatter. The license notice at the end of the article will then be omitted;
 keep the original author and source in the article itself.
 
 [cc]: https://creativecommons.org/licenses/by-nc-sa/4.0/

@@ -32,6 +32,7 @@ interface Props {
   type?: 'website' | 'article';
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
+  bilingual?: boolean;
 }
 
 const {
@@ -44,14 +45,19 @@ const {
   type,
   noindex,
   jsonLd,
+  bilingual = false,
 } = Astro.props;
 
 const otherLang = getOtherLang(lang);
 const switchPath = alternatePath ?? langSwitchPath ?? localizePath('/', otherLang);
+const chromeLangs: Lang[] = bilingual ? [lang, otherLang] : [lang];
 ---
 
 <!doctype html>
-<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+<html
+  lang={lang === 'zh' ? 'zh-CN' : 'en'}
+  data-page-lang={bilingual ? lang : undefined}
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -107,19 +113,62 @@ const switchPath = alternatePath ?? langSwitchPath ?? localizePath('/', otherLan
       noindex={noindex}
       jsonLd={jsonLd}
     />
+
+    {bilingual && (
+      <script is:inline>
+        (function () {
+          var isEn =
+            location.pathname === '/en' ||
+            location.pathname.indexOf('/en/') === 0;
+          if (!isEn) return;
+
+          document.documentElement.lang = 'en';
+          document.documentElement.dataset.pageLang = 'en';
+          var meta = document.querySelector('meta[name="description"]');
+          if (meta) meta.content = 'This page may have been moved or deleted.';
+        })();
+      </script>
+    )}
   </head>
 
   <body>
-    <a class="skip-link" href="#main">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
     <IconSprite />
-    <Header lang={lang} langSwitchPath={switchPath} />
+
+    {bilingual
+      ? chromeLangs.map((chromeLang) => (
+          <div class="page-lang" data-page-lang={chromeLang}>
+            <a class="skip-link" href="#main">
+              {chromeLang === 'zh' ? '跳到正文' : 'Skip to content'}
+            </a>
+            <Header
+              lang={chromeLang}
+              langSwitchPath={localizePath('/', getOtherLang(chromeLang))}
+              search={false}
+            />
+          </div>
+        ))
+      : (
+          <>
+            <a class="skip-link" href="#main">
+              {lang === 'zh' ? '跳到正文' : 'Skip to content'}
+            </a>
+            <Header lang={lang} langSwitchPath={switchPath} />
+          </>
+        )}
 
     <main id="main">
       <slot />
     </main>
 
-    <Footer lang={lang} />
-    <SearchDialog lang={lang} />
+    {bilingual
+      ? chromeLangs.map((chromeLang) => (
+          <div class="page-lang" data-page-lang={chromeLang}>
+            <Footer lang={chromeLang} />
+          </div>
+        ))
+      : <Footer lang={lang} />}
+
+    {!bilingual && <SearchDialog lang={lang} />}
 
     <script src="../scripts/site.ts"></script>
   </body>

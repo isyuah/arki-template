@@ -2,39 +2,44 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../Icon.astro';
 import { useTranslations, type Lang } from '../../i18n/ui';
-import { getOtherLang, localizePath } from '../../i18n/utils';
+import { localizePath } from '../../i18n/utils';
 
-interface Props {
-  lang: Lang;
-}
+const translations = {
+  zh: useTranslations('zh'),
+  en: useTranslations('en'),
+} as const;
 
-const { lang } = Astro.props;
-const t = useTranslations(lang);
-const otherLang = getOtherLang(lang);
+const languages: Lang[] = ['zh', 'en'];
 ---
 
 <BaseLayout
-  lang={lang}
-  title={t('error.title')}
-  description={t('error.description')}
-  langSwitchPath={localizePath('/', otherLang)}
+  lang="zh"
+  title="404"
+  description="这个页面可能被移动或删除了。"
   noindex
+  bilingual
 >
   <div class="container">
-    <div class="error-page">
-      <span class="error-code">404</span>
-      <h1 class="error-title">{t('error.title')}</h1>
-      <p class="error-desc">{t('error.description')}</p>
+    {languages.map((lang) => (
+      <div
+        class="error-page"
+        data-error-lang={lang}
+        lang={lang === 'zh' ? 'zh-CN' : 'en'}
+      >
+        <span class="error-code">404</span>
+        <h1 class="error-title">{translations[lang]('error.title')}</h1>
+        <p class="error-desc">{translations[lang]('error.description')}</p>
 
-      <div class="error-actions">
-        <a class="pill-link" href={localizePath('/', lang)}>
-          <Icon name="arrow-left" />
-          <span>{t('error.home')}</span>
-        </a>
-        <a class="pill-link" href={localizePath('/blog/', lang)}>
-          <span>{t('error.blog')}</span>
-        </a>
+        <div class="error-actions">
+          <a class="pill-link" href={localizePath('/', lang)}>
+            <Icon name="arrow-left" />
+            <span>{translations[lang]('error.home')}</span>
+          </a>
+          <a class="pill-link" href={localizePath('/blog/', lang)}>
+            <span>{translations[lang]('error.blog')}</span>
+          </a>
+        </div>
       </div>
-    </div>
+    ))}
   </div>
 </BaseLayout>
