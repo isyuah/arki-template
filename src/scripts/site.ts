@@ -239,6 +239,7 @@ let activeResult = -1;
 const PAGEFIND_MODULE_URL = '/pagefind/pagefind.js';
 
 async function loadPagefind(): Promise<PagefindModule | null> {
+  if (import.meta.env.DEV) return null;
   if (!pagefindPromise) {
     pagefindPromise = import(/* @vite-ignore */ PAGEFIND_MODULE_URL).then(
       async (module: unknown) => {
