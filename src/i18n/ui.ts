@@ -58,16 +58,17 @@ const zh = {
   'post.series': '系列',
 
   'license.title': '版权声明',
-  'license.author': '本文作者',
-  'license.link': '本文链接',
-  'license.notice': '除非另有说明，本文采用 CC BY-NC-SA 4.0 许可协议。转载请注明出处。',
+  'license.author': '作者',
+  'license.published': '发表于',
+  'license.license': '许可',
+  'license.notice': '本文采用 CC BY-NC-SA 4.0 许可协议，转载请注明作者与出处。',
 
   'series.title': '系列',
   'series.description': '把相关的文章按顺序放在一起。',
   'series.empty': '还没有系列。',
   'series.in': '系列文章',
   'series.position': '第 {current} 篇 / 共 {total} 篇',
-  'series.viewAll': '查看整个系列',
+  'series.view': '查看系列',
 
   'projects.title': '项目',
   'projects.description': '做过的东西，以及一些还在长的想法。',
@@ -161,15 +162,16 @@ const en: Record<keyof typeof zh, string> = {
 
   'license.title': 'License',
   'license.author': 'Author',
-  'license.link': 'Link',
-  'license.notice': 'Unless otherwise noted, this article is licensed under CC BY-NC-SA 4.0. Please credit the author and link back when republishing.',
+  'license.published': 'Published',
+  'license.license': 'License',
+  'license.notice': 'This article is licensed under CC BY-NC-SA 4.0. Please credit the author and link back when republishing.',
 
   'series.title': 'Series',
   'series.description': 'Related posts, collected in order.',
   'series.empty': 'No series yet.',
   'series.in': 'In this series',
   'series.position': 'Part {current} of {total}',
-  'series.viewAll': 'View the full series',
+  'series.view': 'View series',
 
   'projects.title': 'Projects',
   'projects.description': 'Things I have built, plus a few ideas still taking shape.',

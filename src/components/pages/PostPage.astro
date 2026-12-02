@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../Icon.astro';
 import TagList from '../TagList.astro';
-import SeriesBox from '../SeriesBox.astro';
+import SeriesStrip from '../SeriesStrip.astro';
 import TableOfContents from '../TableOfContents.astro';
 import PostNav from '../PostNav.astro';
 import { FALLBACK_SITE_URL, siteConfig } from '../../config/site';
@@ -111,38 +111,51 @@ const articleJsonLd = {
             <Content />
           </div>
 
-          {series && <SeriesBox series={series} lang={lang} currentId={post.id} />}
+          {series && series.posts.length > 1 && (
+            <SeriesStrip series={series} lang={lang} currentId={post.id} />
+          )}
 
           {post.data.license && (
             <aside
-              class="license-box"
+              class="license-block"
               data-pagefind-ignore
-              aria-label={t('license.title')}
+              aria-labelledby="license-heading"
             >
-              <div class="license-head">
-                <span class="license-title">{t('license.title')}</span>
-                <a
-                  class="license-name"
-                  href={siteConfig.license.url}
-                  target="_blank"
-                  rel="license noopener noreferrer"
-                >
-                  {siteConfig.license.name}
-                </a>
+              <div class="license-main">
+                <h2 class="license-kicker" id="license-heading">
+                  {t('license.title')}
+                </h2>
+
+                <p class="license-title">{post.data.title}</p>
+                <a class="license-url" href={canonical}>{canonical}</a>
+
+                <dl class="license-meta">
+                  <div class="license-meta-item">
+                    <dt>{t('license.author')}</dt>
+                    <dd>{siteConfig.author}</dd>
+                  </div>
+                  <div class="license-meta-item">
+                    <dt>{t('license.published')}</dt>
+                    <dd>{published}</dd>
+                  </div>
+                  <div class="license-meta-item">
+                    <dt>{t('license.license')}</dt>
+                    <dd>
+                      <a
+                        href={siteConfig.license.url}
+                        target="_blank"
+                        rel="license noopener noreferrer"
+                      >
+                        {siteConfig.license.name}
+                      </a>
+                    </dd>
+                  </div>
+                </dl>
+
+                <p class="license-note">{t('license.notice')}</p>
               </div>
 
-              <dl class="license-meta">
-                <div class="license-row">
-                  <dt>{t('license.author')}</dt>
-                  <dd>{siteConfig.author}</dd>
-                </div>
-                <div class="license-row">
-                  <dt>{t('license.link')}</dt>
-                  <dd><a href={canonical}>{canonical}</a></dd>
-                </div>
-              </dl>
-
-              <p class="license-note">{t('license.notice')}</p>
+              <span class="license-mark" aria-hidden="true">CC</span>
             </aside>
           )}
 

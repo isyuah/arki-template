@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { localizePath } from '../i18n/utils';
+import type { SeriesWithPosts } from '../lib/content';
+
+interface Props {
+  series: SeriesWithPosts;
+  lang: Lang;
+  currentId?: string;
+}
+
+const { series, lang, currentId } = Astro.props;
+const t = useTranslations(lang);
+const total = series.posts.length;
+const currentIndex = currentId
+  ? series.posts.findIndex((post) => post.id === currentId)
+  : -1;
+const seriesHref = localizePath(`/series/${series.entry.id}/`, lang);
+---
+
+<a class="series-strip" href={seriesHref} data-pagefind-ignore>
+  <span class="series-strip-label">{t('series.in')}</span>
+  <span class="series-strip-title">{series.entry.data.title}</span>
+  {currentIndex >= 0 && (
+    <span class="series-strip-position">
+      {t('series.position', { current: currentIndex + 1, total })}
+    </span>
+  )}
+  <span class="series-strip-action">
+    <span>{t('series.view')}</span>
+    <Icon name="arrow-right" />
+  </span>
+</a>
