@@ -192,10 +192,6 @@ EdgeOne Makers 等静态托管可以直接使用这套流程。托管平台只�
 5. 设置 `SITE_URL` 并部署
 6. 如不需要英文站，可删除 `src/pages/en/`、英文集合和语言切换，或保留空目录作为占位
 
-## 从模板更新（可选）
-
-只是用模板做一个站点不需要这一节。如果你想让自己的内容和模板代码分开管理，同时继续接收模板更新，见 [docs/template-updates.md](docs/template-updates.md)。
-
 ## 目录结构
 
 ```text

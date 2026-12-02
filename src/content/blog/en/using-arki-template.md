@@ -131,39 +131,6 @@ SITE_URL=https://your-domain.com pnpm build
 
 Point the host at the site repository's `main` branch. Every push builds and deploys automatically; there is no manual `dist` upload.
 
-## Keeping the template updated (optional)
-
-If you just want one site, you do not need two repositories. Use “Use this template” on GitHub, delete the sample content, configure the site, and connect a static host.
-
-If you want to keep receiving template updates, keep a template repository as the upstream and clone your site from it:
-
-```bash
-git clone https://github.com/<template-owner>/<template-repo>.git my-site
-cd my-site
-git remote rename origin template
-git remote add origin https://github.com/<your-name>/<site-repo>.git
-git push -u origin main
-```
-
-When the template publishes a new version, merge its tag in the site repository:
-
-```bash
-git fetch template --tags
-git merge v1.1.0
-```
-
-If the site repository came from “Use this template”, the first merge needs `--allow-unrelated-histories`; later merges are normal.
-
-These paths should keep the site's version during a merge:
-
-- `src/content/`
-- `src/config/site.ts`
-- `public/avatar.jpg`
-- `public/favicon.svg`
-- `public/og-default.png`
-
-Template updates are merged into the site repository first, then the site repository triggers deployment. See `docs/template-updates.md` in the repository for the full flow and conflict handling.
-
 ## License
 
 Code is MIT. Articles default to CC BY-NC-SA 4.0 and show the author, original link, and license notice at the end. For reprints or third-party content, set `license: false` in the post frontmatter. See `CONTENT-LICENSE.md` in the repository.

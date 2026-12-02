@@ -131,39 +131,6 @@ SITE_URL=https://your-domain.com pnpm build
 
 让托管平台监听站点仓库的 `main` 分支即可，每次推送自动构建，不需要手动上传 `dist`。
 
-## 更新模板（可选）
-
-如果只是用模板做一个自己的站点，不需要维护两个仓库。直接在 GitHub 上点 “Use this template” 创建仓库，删掉示例内容，改好配置，连接静态托管就可以了。
-
-如果你希望以后继续接收模板更新，可以保留一个模板仓库作为上游，站点仓库从它克隆：
-
-```bash
-git clone https://github.com/<template-owner>/<template-repo>.git my-site
-cd my-site
-git remote rename origin template
-git remote add origin https://github.com/<your-name>/<site-repo>.git
-git push -u origin main
-```
-
-之后模板发布新版本时，在站点仓库合并对应的 tag：
-
-```bash
-git fetch template --tags
-git merge v1.1.0
-```
-
-如果站点仓库是用 “Use this template” 创建的，第一次合并需要加 `--allow-unrelated-histories`，之后正常合并即可。
-
-合并时，下面这些路径应该保留站点自己的版本：
-
-- `src/content/`
-- `src/config/site.ts`
-- `public/avatar.jpg`
-- `public/favicon.svg`
-- `public/og-default.png`
-
-模板更新先合并进站点仓库，再由站点仓库触发部署。更完整的步骤和冲突处理见仓库里的 `docs/template-updates.md`。
-
 ## 许可
 
 代码使用 MIT。文章默认使用 CC BY-NC-SA 4.0，并在文章末尾显示作者、原文链接和许可说明；转载或第三方内容在 frontmatter 里设置 `license: false`。详见仓库里的 `CONTENT-LICENSE.md`。
