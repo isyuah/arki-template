@@ -949,6 +949,30 @@ a.tag:hover {
   font-size: 12px;
 }
 
+.footer-meta {
+  display: grid;
+  gap: 4px;
+}
+
+.footer-license {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 4px;
+  color: var(--muted);
+}
+
+.footer-license a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--dur-micro) var(--ease-out);
+}
+
+.footer-license a:hover {
+  color: var(--accent);
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;

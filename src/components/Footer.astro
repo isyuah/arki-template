@@ -5,9 +5,10 @@ import { useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
+  showLicense?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, showLicense = true } = Astro.props;
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
 const rssPath = lang === 'zh' ? '/rss.xml' : '/en/rss.xml';
@@ -15,7 +16,22 @@ const rssPath = lang === 'zh' ? '/rss.xml' : '/en/rss.xml';
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span>© {year} {siteConfig.author}</span>
+    <div class="footer-meta">
+      <span>© {year} {siteConfig.author}</span>
+      {showLicense && (
+        <span class="footer-license">
+          <span>{t('footer.licensePrefix')}</span>
+          <a
+            href={siteConfig.license.url}
+            target="_blank"
+            rel="license noopener noreferrer"
+          >
+            {siteConfig.license.name}
+          </a>
+          {t('footer.licenseSuffix') && <span>{t('footer.licenseSuffix')}</span>}
+        </span>
+      )}
+    </div>
 
     <nav class="footer-links" aria-label={t('nav.footer')}>
       <a class="footer-link" href={rssPath}>

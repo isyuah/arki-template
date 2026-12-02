@@ -16,6 +16,8 @@ const postSchema = z
     series: z.string().optional(),
     seriesOrder: z.number().int().positive().optional(),
     draft: z.boolean().default(false),
+    /** Set to false for reprints or content whose rights belong elsewhere. */
+    license: z.boolean().default(true),
     translationKey: z.string().min(1),
   })
   .refine((data) => !data.series || data.seriesOrder !== undefined, {

@@ -92,6 +92,8 @@ const zh = {
   'search.hint': '按 Esc 关闭',
 
   'footer.rights': '保留所有权利',
+  'footer.licensePrefix': '除非另有说明，站内文章采用',
+  'footer.licenseSuffix': '许可',
   'footer.rss': 'RSS',
   'footer.github': 'GitHub',
   'footer.email': 'Email',
@@ -189,6 +191,8 @@ const en: Record<keyof typeof zh, string> = {
   'search.hint': 'Press Esc to close',
 
   'footer.rights': 'All rights reserved',
+  'footer.licensePrefix': 'Unless otherwise noted, writing on this site is licensed under',
+  'footer.licenseSuffix': '',
   'footer.rss': 'RSS',
   'footer.github': 'GitHub',
   'footer.email': 'Email',

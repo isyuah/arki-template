@@ -31,6 +31,10 @@ export const siteConfig = {
     en: 'A home for my writing, projects, and questions I am still working through.',
   },
   avatar: '/avatar.jpg',
+  license: {
+    name: 'CC BY-NC-SA 4.0',
+    url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+  },
   social: {
     github: 'https://github.com/isyuah',
     email: 'mailto:lyimsup@outlook.com',

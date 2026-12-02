@@ -32,6 +32,7 @@ interface Props {
   type?: 'website' | 'article';
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
+  showLicense?: boolean;
 }
 
 const {
@@ -44,6 +45,7 @@ const {
   type,
   noindex,
   jsonLd,
+  showLicense = true,
 } = Astro.props;
 
 const otherLang = getOtherLang(lang);
@@ -98,7 +100,7 @@ const switchPath = alternatePath ?? langSwitchPath ?? localizePath('/', otherLan
       <slot />
     </main>
 
-    <Footer lang={lang} />
+    <Footer lang={lang} showLicense={showLicense} />
     <SearchDialog lang={lang} />
 
     <script src="../scripts/site.ts"></script>
