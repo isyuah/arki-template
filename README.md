@@ -2,13 +2,14 @@
 
 一个双语个人站点模板：首页、博客、项目、系列、标签和 About，全部静态生成。中文在 `/`，英文在 `/en/`；没有英文译文的条目不会出现在英文站，也不做机器翻译或中文回退。仓库自带一篇双语的模板使用指南，开始写自己的内容后可以直接删除。
 
-技术栈：Astro 7 · TypeScript · 手写 CSS · Content Collections · Pagefind · 自托管字体。
+技术栈：Astro 7 · TypeScript · 手写 CSS · Content Collections · Pagefind · KaTeX · Mermaid · 自托管字体。
 
 ## 功能
 
 - 双语内容：中文为源语言，英文通过 `translationKey` 关联，可逐篇翻译
 - 博客：标签、系列、阅读时长、目录、上一篇 / 下一篇、草稿标记
 - 项目：外链卡片与案例研究页两种形态；无截图时自动生成排版封面
+- 内容增强：KaTeX 数学公式、Mermaid 图表；文章图片可点击放大
 - 搜索：Pagefind 静态索引，按 `<html lang>` 分语言检索
 - SEO：canonical、hreflang、Open Graph、JSON-LD、RSS、sitemap、robots
 - 主题：亮 / 暗模式，初始脚本避免闪烁，颜色过渡同步
@@ -142,6 +143,20 @@ translationKey: arki
 ### About
 
 `src/content/about/<lang>/about.md` 是 About 页正文；头像和社交链接来自 `src/config/site.ts`。文件必须叫 `about.md`。
+
+### 数学与图表
+
+行内公式用 `$...$`，块级公式用 `$$...$$`；Mermaid 使用 `mermaid` 代码块：
+
+````md
+```mermaid
+flowchart LR
+  A[写作] --> B[构建]
+  B --> C[发布]
+```
+````
+
+KaTeX 在构建时把公式渲染成 HTML；Mermaid 只在页面出现图表时按需加载。文章图片和 Mermaid 图表都支持缩放、拖拽与归位。
 
 ## 路由
 

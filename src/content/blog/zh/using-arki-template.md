@@ -102,6 +102,28 @@ translationKey: hello
 
 没有 `cover` 时会用项目名和序号生成排版封面，所以没有截图也可以正常展示。
 
+## 数学与图表
+
+行内公式用 `$...$`，块级公式用 `$$...$$`：
+
+当 $x \to 0$ 时，$\sin x \approx x$。
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}
+$$
+
+Mermaid 使用 `mermaid` 代码块：
+
+````md
+```mermaid
+flowchart LR
+  A[写作] --> B[构建]
+  B --> C[发布]
+```
+````
+
+Mermaid 只在页面出现图表时加载。图表和文章图片都可以缩放、拖拽，并在需要时归位。
+
 ## 搜索与构建
 
 搜索使用 Pagefind，只在生产构建中生成：

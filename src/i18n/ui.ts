@@ -57,6 +57,12 @@ const zh = {
   'post.draft': '草稿',
   'post.series': '系列',
 
+  'media.viewer': '图片查看',
+  'media.close': '关闭图片查看',
+  'media.zoomIn': '放大',
+  'media.zoomOut': '缩小',
+  'media.reset': '恢复原始大小',
+
   'license.title': '版权声明',
   'license.author': '作者',
   'license.published': '发表于',
@@ -159,6 +165,12 @@ const en: Record<keyof typeof zh, string> = {
   'post.translation': '中文版',
   'post.draft': 'Draft',
   'post.series': 'Series',
+
+  'media.viewer': 'Image viewer',
+  'media.close': 'Close image viewer',
+  'media.zoomIn': 'Zoom in',
+  'media.zoomOut': 'Zoom out',
+  'media.reset': 'Reset zoom',
 
   'license.title': 'License',
   'license.author': 'Author',

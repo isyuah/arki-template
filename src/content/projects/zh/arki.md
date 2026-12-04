@@ -35,6 +35,8 @@ Arki 是我自己的个人站点。做它的原因很简单：我需要一个不
 
 搜索用 Pagefind。它在构建完成后扫描 `dist`，按 `<html lang>` 自动分语言建索引；中文分词也能工作，不需要额外的搜索服务。
 
+数学公式在构建时由 KaTeX 渲染，Mermaid 图表按需加载；文章图片和图表都可以放大、拖拽。
+
 ```js
 // astro.config.mjs
 export default defineConfig({

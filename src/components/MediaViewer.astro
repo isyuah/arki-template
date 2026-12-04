@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<dialog
+  id="media-viewer"
+  class="media-viewer"
+  aria-labelledby="media-viewer-title"
+>
+  <div class="media-viewer-panel">
+    <div class="media-viewer-toolbar" role="toolbar" aria-label={t('media.viewer')}>
+      <button
+        class="media-viewer-button"
+        type="button"
+        data-viewer-zoom-out
+        aria-label={t('media.zoomOut')}
+      >
+        <Icon name="minus" />
+      </button>
+      <span class="media-viewer-scale" data-viewer-scale>100%</span>
+      <button
+        class="media-viewer-button"
+        type="button"
+        data-viewer-zoom-in
+        aria-label={t('media.zoomIn')}
+      >
+        <Icon name="plus" />
+      </button>
+      <span class="media-viewer-divider" aria-hidden="true"></span>
+      <button
+        class="media-viewer-button"
+        type="button"
+        data-viewer-reset
+        aria-label={t('media.reset')}
+      >
+        <Icon name="reset" />
+      </button>
+      <span class="media-viewer-divider" aria-hidden="true"></span>
+      <button
+        class="media-viewer-button"
+        type="button"
+        data-viewer-close
+        aria-label={t('media.close')}
+      >
+        <Icon name="close" />
+      </button>
+    </div>
+
+    <div class="media-viewer-stage" data-viewer-stage>
+      <img class="media-viewer-image" data-viewer-image alt="" draggable="false" />
+    </div>
+
+    <p class="media-viewer-caption" data-viewer-caption hidden></p>
+  </div>
+
+  <h2 id="media-viewer-title" class="sr-only">{t('media.viewer')}</h2>
+</dialog>

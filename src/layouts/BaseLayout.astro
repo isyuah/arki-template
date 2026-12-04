@@ -18,6 +18,7 @@ import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchDialog from '../components/SearchDialog.astro';
+import MediaViewer from '../components/MediaViewer.astro';
 import IconSprite from '../components/IconSprite.astro';
 import { getOtherLang, localizePath } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
@@ -169,6 +170,7 @@ const chromeLangs: Lang[] = bilingual ? [lang, otherLang] : [lang];
       : <Footer lang={lang} />}
 
     {!bilingual && <SearchDialog lang={lang} />}
+    <MediaViewer lang={lang} />
 
     <script src="../scripts/site.ts"></script>
   </body>

@@ -102,6 +102,28 @@ Projects come in two forms:
 
 Without a `cover`, the card uses the project name and index to generate a typographic cover, so projects without screenshots still look intentional.
 
+## Math and diagrams
+
+Inline math uses `$...$`, display math uses `$$...$$`:
+
+When $x \to 0$, $\sin x \approx x$.
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}
+$$
+
+Mermaid uses a `mermaid` code block:
+
+````md
+```mermaid
+flowchart LR
+  A[Write] --> B[Build]
+  B --> C[Publish]
+```
+````
+
+Mermaid loads only on pages that contain a diagram. Diagrams and article images can be zoomed and dragged, and reset when needed.
+
 ## Search and builds
 
 Search uses Pagefind and is generated only in production builds:

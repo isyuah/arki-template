@@ -35,6 +35,8 @@ The site is generated with Astro 7. Content collections and Zod validate posts, 
 
 Search uses Pagefind. After a build it scans `dist` and creates separate indexes based on `<html lang>`. Chinese segmentation works without a search service.
 
+Math is rendered at build time with KaTeX, and Mermaid diagrams load on demand; article images and diagrams can be zoomed and dragged.
+
 ```js
 // astro.config.mjs
 export default defineConfig({
